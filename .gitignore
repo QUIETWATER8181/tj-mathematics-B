@@ -1,0 +1,12 @@
+# 图片资产不入库（版权 + 体积）：书籍扫描页、官网原图、渲染图
+_build/**/*.png
+_build/**/*.gif
+_build/**/*.jpg
+_build/**/*.jpeg
+_build/guide/pages/
+_build/site/syjn/
+_build/site/ltzb/
+_build/site/xtxj/
+# 临时与缓存
+**/*tmp*
+_build/tmp*
