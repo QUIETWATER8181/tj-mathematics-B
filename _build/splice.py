@@ -66,7 +66,10 @@ for prf in ["data_pr1.js", "data_pr2.js", "data_pr3.js", "data_pr4.js", "data_pr
 data_sets = rd(base + r"\_build\data_sets.js")
 data_know = rd(base + r"\_build\data_know.js")
 
-out_lines = head + data_qst + data_q25 + data_q24 + data_q23 + data_q21 + data_q25x + data_q24x + data_q23x + data_q21x + data_pr + data_sets + data_know + mid + ["const FIG={};"] + tail
+data_fig_p = os.path.join(base, "_build", "data_fig.js")
+data_fig = rd(data_fig_p) if os.path.exists(data_fig_p) else ["const FIG={};"]
+
+out_lines = head + data_qst + data_q25 + data_q24 + data_q23 + data_q21 + data_q25x + data_q24x + data_q23x + data_q21x + data_pr + data_sets + data_know + mid + ["const FIG={};"] + data_fig + tail
 with io.open(out, "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(out_lines))
 print("OK ->", out, "|", len(out_lines), "lines")

@@ -8,7 +8,7 @@ if (!files.length) {
   const all = fs.readdirSync(dir).filter(f => /^data_.*\.js$/.test(f)).sort();
   files = ["data_qst.js"].filter(f => all.includes(f)).concat(all.filter(f => f !== "data_qst.js"));
 }
-const code = files.map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+const code = "const FIG={};" + files.map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 const env = {};
 const out = eval(code + "\n;({Q:Q,STEPS:STEPS,SETS:SETS,KNOW:KNOW})");
 const { Q, STEPS, SETS, KNOW } = out;
